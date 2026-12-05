@@ -1,5 +1,7 @@
 /* Copyright © 2024 Seneca Project Contributors, MIT License. */
 
+import { describe, test } from 'node:test'
+
 import { table } from 'table'
 
 import {
@@ -10,7 +12,7 @@ import {
 
 describe('BatchMonitorIntern', () => {
   test('updateTable-empty', async () => {
-    const t0 = {
+    const t0: any = {
       config: {
         field: {
           line: 'episode_id'
@@ -27,7 +29,7 @@ describe('BatchMonitorIntern', () => {
     const entries = shuffle(makeEntries())
     // console.log(entries)
 
-    let t0 = {
+    let t0: any = {
       line: {},
       config: {
         field: {

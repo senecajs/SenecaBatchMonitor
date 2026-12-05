@@ -26,3 +26,10 @@ history.
 * The README describes this plugin; it was copied from `@seneca/config`.
 * The tests load the entity plugin by its full name (`@seneca/entity`, B14)
   and check the resolved options and a batch without a run id.
+* Tests run on the Node.js test runner (`node:test`) with
+  `node:assert/strict` instead of jest 29. They stay in TypeScript:
+  `npm test` compiles them with `src/` into `dist-test/` (`tsc -p test`,
+  ignored by git) and runs them with a coverage report of `src/`, with no
+  threshold. The 8 tests are the same. jest, `@types/jest`, esbuild,
+  esbuild-jest, `jest.config.js` and the `test-watch` script are removed.
+  The repository has an `.nvmrc` that selects Node.js 24.
