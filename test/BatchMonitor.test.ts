@@ -1,5 +1,8 @@
 /* Copyright © 2024 Seneca Project Contributors, MIT License. */
 
+import { describe, test } from 'node:test'
+import assert from 'node:assert/strict'
+
 import Seneca from 'seneca'
 // import SenecaMsgTest from 'seneca-msg-test'
 // import { Maintain } from '@seneca/maintain'
@@ -10,13 +13,13 @@ import BatchMonitor from '../src/BatchMonitor'
 
 describe('BatchMonitor', () => {
   test('load-plugin', async () => {
-    expect(BatchMonitorDoc).toBeDefined()
-    const seneca = Seneca({ legacy: false })
+    assert.notEqual(BatchMonitorDoc, undefined)
+    const seneca: any = Seneca({ legacy: false })
       .test()
       .use('@seneca/entity')
       .use(BatchMonitor)
 
-    expect(seneca.BatchMonitor).toBeDefined()
+    assert.notEqual(seneca.BatchMonitor, undefined)
 
     await seneca.ready()
   })
@@ -37,7 +40,7 @@ describe('BatchMonitor', () => {
     await seneca.ready()
 
     // Each step gets an empty default unless it gives one.
-    expect(seneca.find_plugin('BatchMonitor').options).toEqual({
+    assert.deepEqual(seneca.find_plugin('BatchMonitor').options, {
       debug: false,
       kind: {
         episode: {
@@ -65,14 +68,14 @@ describe('BatchMonitor', () => {
 
     // Without a run id, the batch makes one.
     const batch = seneca.BatchMonitor('b0')
-    expect(typeof batch.run).toEqual('string')
-    expect(batch.run.length).toBeGreaterThan(0)
+    assert.equal(typeof batch.run, 'string')
+    assert.ok(batch.run.length > 0)
 
     await batch.entry('episode', 'ingest', 'e0', 'start', { podcast_id: 'p0' })
 
     const entries = await seneca.entity('sys/batch').list$()
-    expect(entries.length).toEqual(1)
-    expect(entries[0]).toMatchObject({
+    assert.equal(entries.length, 1)
+    assert.partialDeepStrictEqual(entries[0], {
       batch: 'b0',
       run: batch.run,
       kind: 'episode',
@@ -250,7 +253,7 @@ async function wait(t: number = 11) {
 }
 
 
-function makeSeneca(opts: any = {}) {
+function makeSeneca(opts: any = {}): any {
   const seneca = Seneca({ legacy: false })
     .test()
     .use('@seneca/entity')
