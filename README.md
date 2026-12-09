@@ -70,9 +70,8 @@ Review the [unit tests](test/BatchMonitor.test.ts) for more examples.
 
 ## Options
 
-* `debug` : boolean
+* `debug` : boolean <i><small>false</small></i>
 * `kind` : object
-* `init$` : boolean
 
 
 <!--END:options-->
